@@ -20,7 +20,12 @@ repositories {
     mavenCentral()
 }
 
+springBoot {
+    buildInfo() // <-- Génère `build-info.properties` pour l'affichage sur Eureka
+}
+
 extra["springCloudVersion"] = "2025.1.0"
+val springBootAdminVersion by extra("4.0.2")
 
 dependencies {
     implementation("org.springframework.boot:spring-boot-h2console")
@@ -30,6 +35,7 @@ dependencies {
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("org.springframework.cloud:spring-cloud-starter-netflix-eureka-client")
     implementation("tools.jackson.module:jackson-module-kotlin")
+    implementation("de.codecentric:spring-boot-admin-starter-client")
     developmentOnly("org.springframework.boot:spring-boot-devtools")
     runtimeOnly("com.h2database:h2")
     testImplementation("org.springframework.boot:spring-boot-starter-data-jpa-test")
@@ -38,11 +44,13 @@ dependencies {
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.+")
+    implementation("org.springframework.boot:spring-boot-starter-actuator")
 }
 
 dependencyManagement {
     imports {
         mavenBom("org.springframework.cloud:spring-cloud-dependencies:${property("springCloudVersion")}")
+        mavenBom("de.codecentric:spring-boot-admin-dependencies:$springBootAdminVersion")
     }
 }
 
